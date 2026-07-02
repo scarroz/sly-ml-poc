@@ -1,0 +1,77 @@
+### Health check
+GET http://localhost:8000/health
+
+### Info del modelo cargado
+GET http://localhost:8000/model-info
+
+### Caso: deberia dar ahorrador_disciplinado
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "ingreso_mensual": 3000000,
+  "pct_gasto_necesidades": 0.35,
+  "pct_gasto_deseos": 0.1,
+  "pct_ahorro": 0.55,
+  "frecuencia_registro_semanal": 6,
+  "tendencia_frecuencia": 1.2,
+  "racha_dias_activos": 45,
+  "num_metas_activas": 3,
+  "pct_metas_cumplidas": 0.9,
+  "volatilidad_gasto": 0.1,
+  "uso_credito_pct_ingreso": 0.05
+}
+
+### Caso: deberia dar en_riesgo_financiero
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "ingreso_mensual": 1200000,
+  "pct_gasto_necesidades": 0.6,
+  "pct_gasto_deseos": 0.35,
+  "pct_ahorro": 0.05,
+  "frecuencia_registro_semanal": 1,
+  "tendencia_frecuencia": -1.5,
+  "racha_dias_activos": 2,
+  "num_metas_activas": 0,
+  "pct_metas_cumplidas": 0.1,
+  "volatilidad_gasto": 0.8,
+  "uso_credito_pct_ingreso": 0.5
+}
+
+### Caso ambiguo (frontera entre clases)
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "ingreso_mensual": 2000000,
+  "pct_gasto_necesidades": 0.5,
+  "pct_gasto_deseos": 0.25,
+  "pct_ahorro": 0.25,
+  "frecuencia_registro_semanal": 3,
+  "tendencia_frecuencia": 0,
+  "racha_dias_activos": 10,
+  "num_metas_activas": 1,
+  "pct_metas_cumplidas": 0.5,
+  "volatilidad_gasto": 0.4,
+  "uso_credito_pct_ingreso": 0.25
+}
+
+### Caso de validacion fallida (pct_ahorro fuera de rango)
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "ingreso_mensual": 3000000,
+  "pct_gasto_necesidades": 0.35,
+  "pct_gasto_deseos": 0.1,
+  "pct_ahorro": 1.8,
+  "frecuencia_registro_semanal": 6,
+  "tendencia_frecuencia": 1.2,
+  "racha_dias_activos": 45,
+  "num_metas_activas": 3,
+  "pct_metas_cumplidas": 0.9,
+  "volatilidad_gasto": 0.1,
+  "uso_credito_pct_ingreso": 0.05
+}

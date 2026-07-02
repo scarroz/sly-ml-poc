@@ -1,0 +1,13 @@
+{
+  "modelo_seleccionado": "gradient_boosting",
+  "comparacion": {
+    "random_forest": {
+      "cv_f1_macro": 0.7762102563563895,
+      "test_f1_macro": 0.7725205244166913
+    },
+    "gradient_boosting": {
+      "cv_f1_macro": 0.8262277480879268,
+      "test_f1_macro": 0.8291689624196715
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "FastAPI: uvicorn",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": ["app.main:app", "--reload", "--port", "8000"],
+            "jinja": true,
+            "justMyCode": true
+        },
+        {
+            "name": "Generar dataset",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/training/generate_dataset.py",
+            "justMyCode": true
+        },
+        {
+            "name": "Entrenar modelo",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/training/train_model.py",
+            "justMyCode": true
+        }
+    ]
+}
