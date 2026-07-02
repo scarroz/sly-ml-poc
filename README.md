@@ -49,11 +49,11 @@ uvicorn app.main:app --reload --port 8000
 O usa F5 en VS Code (configuracion "FastAPI: uvicorn" ya incluida en
 `.vscode/launch.json`).
 
-Swagger UI disponible en: http://localhost:8000/docs
+Swagger UI disponible en: http://127.0.0.1:8000/docs
 
 ## 4. Probar
 
-**Opcion A - Swagger:** abre http://localhost:8000/docs y usa "Try it out"
+**Opcion A - Swagger:** abre   http://127.0.0.1:8000/docs y usa "Try it out"
 en `/health`, `/model-info` y `/predict`.
 
 **Opcion B - REST Client:** instala la extension `humao.rest-client` en
